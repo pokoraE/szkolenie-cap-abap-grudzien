@@ -1,7 +1,6 @@
-ID,tripNumber,status_code,employee_ID,purpose,startDate,endDate,isAbroad,settlementCurrency,createdAt,createdBy,modifiedAt,modifiedBy
-ID,tripNumber,status_code,employee_ID,purpose,startDate,endDate,isAbroad,settlementCurrency
-b1000000-0000-4000-8000-000000000001,1,A,a1000000-0000-4000-8000-000000000001,Konferencja SAP w Berlinie,2026-09-14,2026-09-16,true,PLN
-b1000000-0000-4000-8000-000000000002,2,S,a1000000-0000-4000-8000-000000000002,Spotkanie z klientem w Pradze,2026-10-19,2026-10-21,true,PLN
-b1000000-0000-4000-8000-000000000003,3,D,a1000000-0000-4000-8000-000000000003,Szkolenie w Londynie,2026-11-16,2026-11-18,true,PLN
-b1000000-0000-4000-8000-000000000004,4,P,a1000000-0000-4000-8000-000000000001,Targi w Hanowerze,2026-04-20,2026-04-24,true,PLN
-b1000000-0000-4000-8000-000000000005,5,R,a1000000-0000-4000-8000-000000000004,Wizyta u dostawcy w Sztokholmie,2026-08-24,2026-08-26,true,PLN
+ID,tripNumber,status_code,employee_ID,purpose,startDate,endDate,isAbroad,settlementCurrency_code,createdAt,createdBy,modifiedAt,modifiedBy
+b1000000-0000-4000-8000-000000000001,1,A,a1000000-0000-4000-8000-000000000001,Konferencja SAP w Berlinie,2026-09-14,2026-09-16,true,PLN,2026-08-20T08:15:00.000Z,anna.nowak@example.com,2026-08-25T10:30:00.000Z,anna.nowak@example.com
+b1000000-0000-4000-8000-000000000002,2,S,a1000000-0000-4000-8000-000000000002,Spotkanie z klientem w Pradze,2026-10-19,2026-10-21,true,PLN,2026-10-01T09:00:00.000Z,piotr.kowalski@example.com,2026-10-05T14:20:00.000Z,piotr.kowalski@example.com
+b1000000-0000-4000-8000-000000000003,3,D,a1000000-0000-4000-8000-000000000003,Szkolenie w Londynie,2026-11-16,2026-11-18,true,PLN,2026-11-02T11:45:00.000Z,maria.wisniewska@example.com,2026-11-02T11:45:00.000Z,maria.wisniewska@example.com
+b1000000-0000-4000-8000-000000000004,4,P,a1000000-0000-4000-8000-000000000001,Targi w Hanowerze,2026-04-20,2026-04-24,true,PLN,2026-03-30T07:30:00.000Z,anna.nowak@example.com,2026-05-06T13:00:00.000Z,anna.nowak@example.com
+b1000000-0000-4000-8000-000000000005,5,R,a1000000-0000-4000-8000-000000000004,Wizyta u dostawcy w Sztokholmie,2026-08-24,2026-08-26,true,PLN,2026-08-03T12:10:00.000Z,jan.zielinski@example.com,2026-08-07T09:40:00.000Z,jan.zielinski@example.com

@@ -1,5 +1,5 @@
-using {cuid, managed, sap.common.CodeList} from '@sap/cds/common';
-using {Amount, Rate, Percent} from './type';
+using {cuid, managed, sap.common.CodeList, Currency} from '@sap/cds/common';
+using {Amount, Rate, Percent, ExpenseType} from './type';
 
 namespace training.travel;
 
@@ -24,15 +24,15 @@ entity Trips : cuid, managed {
     startDate          : Date;
     endDate            : Date;
     isAbroad           : Boolean default false;
-    settlementCurrency : String(3) default 'PLN';
+    settlementCurrency : Currency;
     expenses           : Composition of many Expenses
                              on expenses.trip = $self;
     costAssignments    : Composition of many TripCostAssignments
                              on costAssignments.trip = $self;
 }
 entity Expenses : cuid, managed {
-    expenseDate  : Date;
-    expenseType  : String(20);
+    expenseDate  : Date @mandatory;
+    expenseType  : ExpenseType default 'Other' @assert.range;
     description  : String(120);
     amount       : Amount;
     currency     : String(3);
