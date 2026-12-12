@@ -1,0 +1,7 @@
+ID,employeeNumber,name,email,createdAt,createdBy,modifiedAt,modifiedBy
+ID,employeeNumber,name,email
+a1000000-0000-4000-8000-000000000001,E001,Anna Nowak,anna.nowak@example.com
+a1000000-0000-4000-8000-000000000002,E002,Piotr Kowalski,piotr.kowalski@example.com
+a1000000-0000-4000-8000-000000000003,E003,Maria Wiśniewska,maria.wisniewska@example.com
+a1000000-0000-4000-8000-000000000004,E004,Jan Zieliński,jan.zielinski@example.com
+a1000000-0000-4000-8000-000000000005,E005,Katarzyna Lewandowska,katarzyna.lewandowska@example.com

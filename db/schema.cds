@@ -1,23 +1,24 @@
-using {cuid, managed} from '@sap/cds/common';
+using {cuid, managed, sap.common.CodeList} from '@sap/cds/common';
 using {Amount, Rate, Percent} from './type';
 
 namespace training.travel;
 
+entity TripStatuses : CodeList {
+    key code : String(1);
+    criticality : Integer;
+}
 entity CostCenters : cuid {
     code : String(10);
     name : String(60);
 }
-
 entity TripCostAssignments : cuid, managed {
     trip         : Association to Trips;
     costCenter   : Association to CostCenters;
     sharePercent : Percent;
 }
-
 entity Trips : cuid, managed {
-
     tripNumber         : Integer;
-    status             : String;
+    status             : Association to TripStatuses default 'D';
     employee           : Association to Employees;
     purpose            : String(200);
     startDate          : Date;
@@ -29,7 +30,6 @@ entity Trips : cuid, managed {
     costAssignments    : Composition of many TripCostAssignments
                              on costAssignments.trip = $self;
 }
-
 entity Expenses : cuid, managed {
     expenseDate  : Date;
     expenseType  : String(20);

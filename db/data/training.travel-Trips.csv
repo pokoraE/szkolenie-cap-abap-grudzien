@@ -1,0 +1,7 @@
+ID,tripNumber,status_code,employee_ID,purpose,startDate,endDate,isAbroad,settlementCurrency,createdAt,createdBy,modifiedAt,modifiedBy
+ID,tripNumber,status_code,employee_ID,purpose,startDate,endDate,isAbroad,settlementCurrency
+b1000000-0000-4000-8000-000000000001,1,A,a1000000-0000-4000-8000-000000000001,Konferencja SAP w Berlinie,2026-09-14,2026-09-16,true,PLN
+b1000000-0000-4000-8000-000000000002,2,S,a1000000-0000-4000-8000-000000000002,Spotkanie z klientem w Pradze,2026-10-19,2026-10-21,true,PLN
+b1000000-0000-4000-8000-000000000003,3,D,a1000000-0000-4000-8000-000000000003,Szkolenie w Londynie,2026-11-16,2026-11-18,true,PLN
+b1000000-0000-4000-8000-000000000004,4,P,a1000000-0000-4000-8000-000000000001,Targi w Hanowerze,2026-04-20,2026-04-24,true,PLN
+b1000000-0000-4000-8000-000000000005,5,R,a1000000-0000-4000-8000-000000000004,Wizyta u dostawcy w Sztokholmie,2026-08-24,2026-08-26,true,PLN

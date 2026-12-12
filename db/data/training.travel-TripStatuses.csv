@@ -1,0 +1,6 @@
+code,criticality,name,descr
+D,0,New,Trip in preparation
+S,2,Submitted,Trip submitted for approval
+A,3,Approved,Trip approved by the manager
+R,1,Rejected,Trip rejected by the manager
+P,3,Settled,Trip settled and closed

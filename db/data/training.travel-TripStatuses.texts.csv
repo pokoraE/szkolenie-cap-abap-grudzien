@@ -1,0 +1,6 @@
+code,locale,name,descr
+D,pl,Nowa,Delegacja w przygotowaniu
+S,pl,Wysłana,Delegacja wysłana do zatwierdzenia
+A,pl,Zatwierdzona,Delegacja zatwierdzona przez przełożonego
+R,pl,Odrzucona,Delegacja odrzucona przez przełożonego
+P,pl,Rozliczona,Delegacja rozliczona i zamknięta
