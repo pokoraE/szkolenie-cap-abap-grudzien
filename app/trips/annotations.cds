@@ -237,3 +237,7 @@ annotate service.Trips with {
     status @Common.Text : status.name
 };
 
+annotate service.Trips with {
+    tripNumber @Common.FieldControl : #ReadOnly
+};
+
