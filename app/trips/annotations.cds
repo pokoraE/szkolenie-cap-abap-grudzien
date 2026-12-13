@@ -1,4 +1,6 @@
 using TravelService as service from '../../srv/service';
+using from '@sap/cds/common';
+
 annotate service.Trips with @(
     UI.FieldGroup #GeneratedGroup : {
         $Type : 'UI.FieldGroupType',
@@ -12,6 +14,8 @@ annotate service.Trips with @(
                 $Type : 'UI.DataField',
                 Label : 'status_code',
                 Value : status_code,
+                Criticality : status.criticality,
+                CriticalityRepresentation : #WithIcon,
             },
             {
                 $Type : 'UI.DataField',
@@ -38,6 +42,11 @@ annotate service.Trips with @(
                 Label : 'settlementCurrency_code',
                 Value : settlementCurrency_code,
             },
+            {
+                $Type : 'UI.DataField',
+                Value : employee_ID,
+                Label : '{i18n>Employeeid}',
+            },
         ],
     },
     UI.Facets : [
@@ -46,6 +55,18 @@ annotate service.Trips with @(
             ID : 'GeneratedFacet1',
             Label : 'General Information',
             Target : '@UI.FieldGroup#GeneratedGroup',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Expenses',
+            ID : 'Expenses',
+            Target : 'expenses/@UI.LineItem#Expenses',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'CostAssignments',
+            ID : 'CostAssignments',
+            Target : 'costAssignments/@UI.LineItem#CostAssignments',
         },
     ],
     UI.LineItem : [
@@ -58,6 +79,8 @@ annotate service.Trips with @(
             $Type : 'UI.DataField',
             Label : 'status_code',
             Value : status_code,
+            Criticality : status.criticality,
+            CriticalityRepresentation : #WithIcon,
         },
         {
             $Type : 'UI.DataField',
@@ -75,31 +98,142 @@ annotate service.Trips with @(
             Value : endDate,
         },
     ],
+    UI.HeaderInfo : {
+        TypeImageUrl : 'sap-icon://flight',
+        TypeName : '',
+        TypeNamePlural : '',
+    },
+    UI.FieldGroup #Dodatek : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+        ],
+    },
 );
 
 annotate service.Trips with {
-    employee @Common.ValueList : {
-        $Type : 'Common.ValueListType',
-        CollectionPath : 'Employees',
-        Parameters : [
-            {
-                $Type : 'Common.ValueListParameterInOut',
-                LocalDataProperty : employee_ID,
-                ValueListProperty : 'ID',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'employeeNumber',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'name',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'email',
-            },
-        ],
-    }
+    employee @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Employees',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : employee_ID,
+                    ValueListProperty : 'ID',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'employeeNumber',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'name',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'email',
+                },
+            ],
+        },
+        Common.ValueListWithFixedValues : true,
+    )
+};
+
+annotate service.Expenses with @(
+    UI.LineItem #Expenses : [
+        {
+            $Type : 'UI.DataField',
+            Value : ID,
+            Label : 'ID',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : trip.employee_ID,
+            Label : 'employee_ID',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : description,
+            Label : 'description',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : amount,
+            Label : 'amount',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : currency_code,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : expenseType,
+            Label : 'expenseType',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : expenseDate,
+            Label : 'expenseDate',
+        },
+    ]
+);
+
+annotate service.TripCostAssignments with @(
+    UI.LineItem #CostAssignments : [
+        {
+            $Type : 'UI.DataField',
+            Value : costCenter_ID,
+            Label : 'costCenter_ID',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : ID,
+            Label : 'ID',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : sharePercent,
+            Label : 'sharePercent',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : costCenter.code,
+            Label : 'code',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : costCenter.name,
+            Label : 'name',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : costCenter.ID,
+            Label : 'ID',
+        },
+    ]
+);
+
+annotate service.TripCostAssignments with {
+    costCenter @Common.FieldControl : #ReadOnly
+};
+
+annotate service.Employees with {
+    ID @(
+        Common.Text : name,
+        Common.Text.@UI.TextArrangement : #TextLast,
+)};
+
+annotate service.Currencies with {
+    code @(
+        Common.Text : name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+)};
+
+annotate service.Trips with {
+    settlementCurrency @Common.ValueListWithFixedValues : true
+};
+
+annotate service.Trips with {
+    status @Common.Text : status.name
 };
 

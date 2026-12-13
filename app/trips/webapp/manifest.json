@@ -97,6 +97,11 @@
           "pattern": "Trips({key})/expenses({key2}):?query:",
           "name": "ExpensesObjectPage",
           "target": "ExpensesObjectPage"
+        },
+        {
+          "name": "Trips_costAssignmentsObjectPage",
+          "pattern": "Trips({key})/costAssignments({costAssignmentsKey}):?query:",
+          "target": "Trips_costAssignmentsObjectPage"
         }
       ],
       "targets": {
@@ -138,6 +143,23 @@
                   "detail": {
                     "route": "ExpensesObjectPage"
                   }
+                },
+                "costAssignments": {
+                  "detail": {
+                    "route": "Trips_costAssignmentsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "expenses/@com.sap.vocabularies.UI.v1.LineItem#Expenses": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                },
+                "costAssignments/@com.sap.vocabularies.UI.v1.LineItem#CostAssignments": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
                 }
               }
             }
@@ -151,6 +173,17 @@
             "settings": {
               "editableHeaderContent": false,
               "contextPath": "/Trips/expenses"
+            }
+          }
+        },
+        "Trips_costAssignmentsObjectPage": {
+          "type": "Component",
+          "id": "Trips_costAssignmentsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/Trips/costAssignments"
             }
           }
         }

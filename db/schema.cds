@@ -16,6 +16,7 @@ entity TripCostAssignments : cuid, managed {
     costCenter   : Association to CostCenters;
     sharePercent : Percent;
 }
+@assert.unique.tripNumber: [tripNumber]
 entity Trips : cuid, managed {
     tripNumber         : Integer;
     status             : Association to TripStatuses default 'D';
