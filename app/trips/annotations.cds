@@ -47,6 +47,11 @@ annotate service.Trips with @(
                 Value : employee_ID,
                 Label : '{i18n>Employeeid}',
             },
+            {
+                $Type : 'UI.DataFieldForAction',
+                Action : 'TravelService.EntityContainer/getExchangeRate',
+                Label : 'getExchangeRate',
+            },
         ],
     },
     UI.Facets : [
@@ -67,6 +72,12 @@ annotate service.Trips with @(
             Label : 'CostAssignments',
             ID : 'CostAssignments',
             Target : 'costAssignments/@UI.LineItem#CostAssignments',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Attachements',
+            ID : 'Attachements',
+            Target : '@UI.FieldGroup#Attachements',
         },
     ],
     UI.LineItem : [
@@ -97,6 +108,16 @@ annotate service.Trips with @(
             Label : 'endDate',
             Value : endDate,
         },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'TravelService.submit',
+            Label : 'Submit',
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'TravelService.EntityContainer/settleApproved',
+            Label : 'settleApproved',
+        },
     ],
     UI.HeaderInfo : {
         TypeImageUrl : 'sap-icon://flight',
@@ -106,6 +127,40 @@ annotate service.Trips with @(
     UI.FieldGroup #Dodatek : {
         $Type : 'UI.FieldGroupType',
         Data : [
+        ],
+    },
+    UI.Identification : [
+        {
+            $Type : 'UI.DataFieldForActionGroup',
+            Actions : [
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.approve',
+                    Label : 'Approve',
+                },
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.reject',
+                    Label : 'Reject',
+                },
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.submit',
+                    Label : 'Submit',
+                },
+            ],
+            ID : 'StatusUpdate',
+            Label : 'Status Update',
+        },
+    ],
+    UI.FieldGroup #Attachements : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Value : receipt,
+                Label : 'receipt',
+            },
         ],
     },
 );
