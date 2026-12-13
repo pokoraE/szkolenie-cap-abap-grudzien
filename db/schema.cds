@@ -35,7 +35,7 @@ entity Expenses : cuid, managed {
     expenseType  : ExpenseType default 'Other' @assert.range;
     description  : String(120);
     amount       : Amount;
-    currency     : String(3);
+    currency     : Currency;
     exchangeRate : Rate;
     amountLocal  : Amount;
     trip         : Association to Trips
